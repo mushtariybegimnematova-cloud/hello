@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mecliw - Trusted Care for Every Stage of Life</title>
+    <!-- Google Fonts: Plus Jakarta Sans (Figma dizayniga eng yaqin va zamonaviy shrift) -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="hero-wrapper">
+        <!-- NAVBAR -->
+        <header class="navbar">
+            <div class="container nav-container">
+                <a href="#" class="logo">
+                    <span class="logo-m">M.</span>
+                    <span class="logo-divider"></span>
+                    <span class="logo-text">Mecliw</span>
+                </a>
+
+                <!-- Hamburger Checkbox (JS siz ishlashi uchun) -->
+                <input type="checkbox" id="menu-toggle" class="menu-toggle">
+                <label for="menu-toggle" class="hamburger" aria-label="Menyuni ochish">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+
+                <nav class="nav-menu">
+                    <ul class="nav-links">
+                        <li><a href="#home" class="active">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#why-choose">Why Choose</a></li>
+                        <li><a href="#testimonial">Testimonial</a></li>
+                        <li><a href="#faqs">FAQs</a></li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary nav-cta">Contact Us</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <main class="hero-section">
+            <div class="container hero-grid">
+                
+                <!-- CHAP TOMON: MATNLAR VA STATISTIKA -->
+                <div class="hero-left">
+                    <h1 class="hero-title">
+                        Trusted Care <br>
+                        <span class="title-inline-group">
+                            <span class="avatar-pill">
+                                <img src="img1.jpg" alt="Doctor 1" class="pill-avatar">
+                                <img src="img2.jpg" alt="Doctor 2" class="pill-avatar">
+                                <img src="img3.jpg" alt="Doctor 3" class="pill-avatar">
+                                <a href="#doctors" class="pill-arrow-btn" aria-label="Shifokorlarni ko'rish">
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://w3.org">
+                                        <path d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </a>
+                            </span>
+                            for Every
+                        </span> <br>
+                        Stage of Life
+                    </h1>
+
+                    <p class="hero-description">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#explore" class="btn btn-primary">Explore Now</a>
+                        <a href="#consultation" class="btn btn-outline">Book Consultation</a>
+                    </div>
+
+                    <!-- STATISTIKA -->
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3 class="stat-number">200+</h3>
+                            <p class="stat-label">Lorem Ipsum Dolor</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 class="stat-number">70K+</h3>
+                            <p class="stat-label">Lorem Ipsum Dolor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- O'NG TOMON: ASOSIY RASM VA SUZUVCHI KARDLAR -->
+                <div class="hero-right">
+                    <div class="hero-main-image-box">
+                        <img src="img1.jpg" alt="Main Medical Care" class="hero-main-img">
+                    </div>
+
+                    <!-- KARD 1: Specialist Doctor -->
+                    <div class="floating-card doctor-card">
+                        <div class="doc-avatar">
+                            <img src="img1.jpg" alt="Specialist Doctor">
+                        </div>
+                        <div class="doc-info">
+                            <h4>Your Name</h4>
+                            <p>Specialist Doctor</p>
+                        </div>
+                        <a href="#doctor-profile" class="circle-arrow-btn" aria-label="Profilga o'tish">
+                            <svg width="16" height="16" viewBox="0 0 14 14" fill="none" xmlns="http://w3.org">
+                                <path d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- KARD 2: Top Fails of Drugs -->
+                    <div class="floating-card drugs-card">
+                        <div class="drugs-content">
+                            <h4>Top Fails of Drugs</h4>
+                            <p>Lorem ipsum dolor sit amet, consectetur</p>
+                            <div class="drugs-tags">
+                                <span>Heart Attacks</span>
+                                <span>Brain Demage</span>
+                            </div>
+                        </div>
+                        <div class="drugs-thumb">
+                            <img src="img4.jpg" alt="Drug research">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+        <!-- 2-QISM: STATISTIKA KARDLARI (METRICS SECTION) -->
+    <section class="metrics-section" id="metrics">
+        <div class="container">
+            <div class="metrics-grid">
+                
+                <!-- KARD 1 -->
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <h2 class="metric-percent">98%</h2>
+                    </div>
+                    <div class="metric-bottom">
+                        <h3 class="metric-title">General Consultation</h3>
+                        <p class="metric-desc">
+                            Lorem ipsum dolor sit amet, consur adipiscing elit, sed do eiusmod tempor incididunt ut
+                        </p>
+                    </div>
+                </div>
+
+                <!-- KARD 2 -->
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <h2 class="metric-percent">96%</h2>
+                    </div>
+                    <div class="metric-bottom">
+                        <h3 class="metric-title">Pediatric Care</h3>
+                        <p class="metric-desc">
+                            Lorem ipsum dolor sit amet, consur adipiscing elit, sed do eiusmod tempor incididunt ut
+                        </p>
+                    </div>
+                </div>
+
+                <!-- KARD 3 -->
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <h2 class="metric-percent">91%</h2>
+                    </div>
+                    <div class="metric-bottom">
+                        <h3 class="metric-title">Laboratory & Diagnostics</h3>
+                        <p class="metric-desc">
+                            Lorem ipsum dolor sit amet, consur adipiscing elit, sed do eiusmod tempor incididunt ut
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- 3-QISM: ABOUT SECTION ("More Than a Clinic") -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                
+                <!-- CHAP TOMON: KATTA RASM -->
+                <div class="about-left">
+                    <div class="about-main-img-box">
+                        <img src="img2.jpg" alt="Clinic Main Image" class="about-img">
+                    </div>
+                </div>
+
+                <!-- O'NG TOMON: 2 TA KICHIK RASM VA MATNLAR -->
+                <div class="about-right">
+                    <div class="about-top-images">
+                        <div class="about-small-img-box">
+                            <img src="img3.jpg" alt="Medical Care 1" class="about-img">
+                        </div>
+                        <div class="about-medium-img-box">
+                            <img src="img5.jpg" alt="Medical Care 2" class="about-img">
+                        </div>
+                    </div>
+
+                    <div class="about-content">
+                        <h2 class="about-title">
+                            More Than a Clinic <br>
+                            — We're Your Health <br>
+                            Partner
+                        </h2>
+                        <p class="about-desc">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+        <!-- 4-QISM: WHY CHOOSE / QUALITY HEALTHCARE SECTION -->
+    <section class="quality-section" id="why-choose">
+        <div class="container">
+            
+            <!-- YUQORI QATOR: SARLAVHA VA 3 TA STATISTIKA -->
+            <div class="quality-top-row">
+                <h2 class="quality-main-title">
+                    Quality Healthcare, <br>
+                    Closer to Home
+                </h2>
+
+                <div class="quality-stats-group">
+                    <div class="q-stat-item">
+                        <h3 class="q-stat-num">200+</h3>
+                        <p class="q-stat-text">Lorem Ipsum Dolor</p>
+                    </div>
+                    <div class="q-stat-item">
+                        <h3 class="q-stat-num">70K+</h3>
+                        <p class="q-stat-text">Lorem Ipsum Dolor</p>
+                    </div>
+                    <div class="q-stat-item">
+                        <h3 class="q-stat-num">44M</h3>
+                        <p class="q-stat-text">Lorem Ipsum Dolor</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- O'RTA QATOR: 3 USTUNLI BLOK (CHAP KICHIK RASM, O'RTA KATTA RASM, O'NG PILL VA RASM) -->
+            <div class="quality-middle-grid">
+                
+                <!-- 1-ustun: Kichik rasm va tugma -->
+                <div class="q-col-left">
+                    <div class="q-small-box">
+                        <img src="img5.jpg" alt="Healthcare Feature 1" class="q-img">
+                    </div>
+
+                    <div class="q-left-bottom">
+                        <h3 class="q-sub-heading">
+                            Bridging Modern <br>
+                            Medicine and Empathy
+                        </h3>
+                        <a href="#explore" class="btn btn-primary">Explore Now</a>
+                    </div>
+                </div>
+
+                <!-- 2-ustun: Markaziy katta rasm -->
+                <div class="q-col-center">
+                    <div class="q-center-box">
+                        <img src="img2.jpg" alt="Modern Clinic Center" class="q-img">
+                    </div>
+                </div>
+
+                <!-- 3-ustun: Avatar Pill, matn va o'ng pastki rasm -->
+                <div class="q-col-right">
+                    <div class="q-right-top">
+                        <span class="avatar-pill">
+                            <img src="img5.jpg" alt="Specialist 1" class="pill-avatar">
+                            <img src="img1.jpg" alt="Specialist 2" class="pill-avatar">
+                            <img src="img2.jpg" alt="Specialist 3" class="pill-avatar">
+                            <a href="#team" class="pill-arrow-btn" aria-label="Jamoani ko'rish">
+                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://w3.org">
+                                    <path d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </span>
+
+                        <p class="q-right-desc">
+                            Lorem ipsum dolor sit amet, consectetur adiscing elit, sed do eiusmod tempor incididunt ut labore et dore magna aliqua. Ut enim ad minim veniam, quis nos
+                        </p>
+                    </div>
+
+                    <div class="q-right-bottom-box">
+                        <img src="img1.jpg" alt="Medical Equipment" class="q-img">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- PASTKI QATOR: SARLAVHA VA KARD -->
+            <div class="quality-bottom-row">
+                <h2 class="quality-bottom-title">
+                    Quality Healthcare, <br>
+                    Closer to Home
+                </h2>
+
+                <div class="q-horizontal-card">
+                    <div class="q-card-thumb">
+                        <img src="img5.jpg" alt="Top Fails of Drugs" class="q-img">
+                    </div>
+                    <div class="q-card-info">
+                        <h4>Top Fails of Drugs</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur</p>
+                        <div class="drugs-tags">
+                            <span>Heart Attacks</span>
+                            <span>Brain Demage</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+        <!-- 5-QISM: XIZMATLAR KARDLARI (SERVICES GRID SECTION) -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="services-grid">
+                
+                <!-- KARD 1: Vaccination & Immunization -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 2l4 4"/>
+                                <path d="M17 7l3-3"/>
+                                <path d="M19 9L8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/>
+                                <path d="M9 11l4 4"/>
+                                <path d="M5 19l-3 3"/>
+                                <path d="M14 4l6 6"/>
+                            </svg>
+                        </div>
+                        <div class="service-text">
+                            <h3 class="service-title">Vaccination & Immunization</h3>
+                            <p class="service-desc">
+                                Lorem ipsum dolor sit amet, consur adipiscing elit, sed do eiusmod tempor incididunt ut
+                            </p>
+                        </div>
+                    </div>
+                    <div class="service-img-box">
+                        <img src="img1.jpg" alt="Vaccination & Immunization" class="service-img">
+                    </div>
+                </div>
+
+                <!-- KARD 2: Health Screening Packages -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                                <path d="M9 12h6"/>
+                                <path d="M9 16h3"/>
+                                <path d="M16.5 14.5l2 2"/>
+                            </svg>
+                        </div>
+                        <div class="service-text">
+                            <h3 class="service-title">Health Screening Packages</h3>
+                            <p class="service-desc">
+                                Lorem ipsum dolor sit amet, consur adipiscing elit, sed do eiusmod tempor incididunt ut
+                            </p>
+                        </div>
+                    </div>
+                    <div class="service-img-box">
+                        <img src="img5.jpg" alt="Health Screening Packages" class="service-img">
+                    </div>
+                </div>
+
+                <!-- KARD 3: Chronic Disease Management -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                                <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+                                <circle cx="20" cy="10" r="2"/>
+                            </svg>
+                        </div>
+                        <div class="service-text">
+                            <h3 class="service-title">Chronic Disease Management</h3>
+                            <p class="service-desc">
+                                Lorem ipsum dolor sit amet, consur adipiscing elit, sed do eiusmod tempor incididunt ut
+                            </p>
+                        </div>
+                    </div>
+                    <div class="service-img-box">
+                        <img src="img3.jpg" alt="Chronic Disease Management" class="service-img">
+                    </div>
+                </div>
+
+                <!-- KARD 4: Emergency First Aid & Urgent Care -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon-box">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="14" rx="2"/>
+                                <path d="M7 11h2l1.5-3 3 6 1.5-3h2"/>
+                                <path d="M12 18v3"/>
+                                <path d="M8 21h8"/>
+                            </svg>
+                        </div>
+                        <div class="service-text">
+                            <h3 class="service-title">Emergency First Aid & Urgent Care</h3>
+                            <p class="service-desc">
+                                Lorem ipsum dolor sit amet, consur adipiscing elit, sed do eiusmod tempor incididunt ut
+                            </p>
+                        </div>
+                    </div>
+                    <div class="service-img-box">
+                        <img src="img5.jpg" alt="Emergency First Aid & Urgent Care" class="service-img">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+        <!-- 6-QISM: CTA BANNER VA TESTIMONIAL SECTION -->
+    <section class="cta-testimonial-section" id="testimonial">
+        <div class="container">
+            
+            <!-- CTA BANNER ("Walk In or Book Online") -->
+            <div class="cta-banner">
+                <!-- Chap pastki dekorativ shakl -->
+                <div class="cta-deco cta-deco-left" aria-hidden="true">
+                    <span class="deco-rect r1"></span>
+                    <span class="deco-rect r2"></span>
+                    <span class="deco-rect r3"></span>
+                </div>
+
+                <!-- O'ng yuqori dekorativ shakl -->
+                <div class="cta-deco cta-deco-right" aria-hidden="true">
+                    <span class="deco-rect r1"></span>
+                    <span class="deco-rect r2"></span>
+                    <span class="deco-rect r3"></span>
+                </div>
+
+                <div class="cta-content">
+                    <h2 class="cta-title">
+                        Walk In or Book <br>
+                        Online — We're Ready
+                    </h2>
+                    <a href="#contact" class="btn btn-white">Contact Now</a>
+                </div>
+            </div>
+
+            <!-- TESTIMONIAL SARLAVHA VA AVATAR PILL -->
+            <div class="testimonial-header">
+                <h2 class="testimonial-title">
+                    Compassion You Can <br>
+                    Feel, Care You Can Trust
+                </h2>
+
+                <span class="avatar-pill">
+                    <img src="img3.jpg" alt="Patient 1" class="pill-avatar">
+                    <img src="img5.jpg" alt="Patient 2" class="pill-avatar">
+                    <img src="img2.jpg" alt="Patient 3" class="pill-avatar">
+                    <a href="#reviews" class="pill-arrow-btn" aria-label="Barcha fikrlarni ko'rish">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://w3.org">
+                            <path d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </span>
+            </div>
+
+        </div>
+
+        <!-- TESTIMONIAL KARDLAR QATORI -->
+        <div class="testimonial-track-wrapper">
+            <div class="container">
+                <div class="testimonial-grid">
+                    
+                    <!-- KARD 1 -->
+                    <div class="testimonial-card">
+                        <div class="t-stars" aria-label="5 yulduzli reyting">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+
+                        <p class="t-text">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam
+                        </p>
+
+                        <div class="t-footer">
+                            <div class="t-author">
+                                <h4>Your Name</h4>
+                                <p>Company Name</p>
+                            </div>
+                            <div class="t-quote-icon" aria-hidden="true">
+                                <svg width="32" height="24" viewBox="0 0 32 24" fill="currentColor">
+                                    <path d="M12.5 0C8.9 0 6 2.9 6 6.5C6 10.1 8.9 13 12.5 13C12.8 13 13.1 12.9 13.4 12.9C12.6 16.5 9.8 19.3 6.2 20.2L7.3 24C13.6 22.4 18 16.7 18 9.8V6.5C18 2.9 15.6 0 12.5 0ZM26.5 0C22.9 0 20 2.9 20 6.5C20 10.1 22.9 13 26.5 13C26.8 13 27.1 12.9 27.4 12.9C26.6 16.5 23.8 19.3 20.2 20.2L21.3 24C27.6 22.4 32 16.7 32 9.8V6.5C32 2.9 29.6 0 26.5 0Z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KARD 2 -->
+                    <div class="testimonial-card">
+                        <div class="t-stars" aria-label="5 yulduzli reyting">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+
+                        <p class="t-text">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam
+                        </p>
+
+                        <div class="t-footer">
+                            <div class="t-author">
+                                <h4>Your Name</h4>
+                                <p>Company Name</p>
+                            </div>
+                            <div class="t-quote-icon" aria-hidden="true">
+                                <svg width="32" height="24" viewBox="0 0 32 24" fill="currentColor">
+                                    <path d="M12.5 0C8.9 0 6 2.9 6 6.5C6 10.1 8.9 13 12.5 13C12.8 13 13.1 12.9 13.4 12.9C12.6 16.5 9.8 19.3 6.2 20.2L7.3 24C13.6 22.4 18 16.7 18 9.8V6.5C18 2.9 15.6 0 12.5 0ZM26.5 0C22.9 0 20 2.9 20 6.5C20 10.1 22.9 13 26.5 13C26.8 13 27.1 12.9 27.4 12.9C26.6 16.5 23.8 19.3 20.2 20.2L21.3 24C27.6 22.4 32 16.7 32 9.8V6.5C32 2.9 29.6 0 26.5 0Z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KARD 3 -->
+                    <div class="testimonial-card">
+                        <div class="t-stars" aria-label="5 yulduzli reyting">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+
+                        <p class="t-text">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam
+                        </p>
+
+                        <div class="t-footer">
+                            <div class="t-author">
+                                <h4>Your Name</h4>
+                                <p>Company Name</p>
+                            </div>
+                            <div class="t-quote-icon" aria-hidden="true">
+                                <svg width="32" height="24" viewBox="0 0 32 24" fill="currentColor">
+                                    <path d="M12.5 0C8.9 0 6 2.9 6 6.5C6 10.1 8.9 13 12.5 13C12.8 13 13.1 12.9 13.4 12.9C12.6 16.5 9.8 19.3 6.2 20.2L7.3 24C13.6 22.4 18 16.7 18 9.8V6.5C18 2.9 15.6 0 12.5 0ZM26.5 0C22.9 0 20 2.9 20 6.5C20 10.1 22.9 13 26.5 13C26.8 13 27.1 12.9 27.4 12.9C26.6 16.5 23.8 19.3 20.2 20.2L21.3 24C27.6 22.4 32 16.7 32 9.8V6.5C32 2.9 29.6 0 26.5 0Z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+        <!-- 7-QISM: FOOTER SECTION -->
+    <footer class="footer-section" id="contact">
+        <div class="container">
+            
+            <!-- YUQORI QISM: USTUNLAR VA OBUNA FORMASI -->
+            <div class="footer-top">
+                
+                <!-- 1-ustun: Menu -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Menu</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services US</a></li>
+                        <li><a href="#why-choose">Why Choose</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- 2-ustun: Link -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Link</h4>
+                    <ul class="footer-links">
+                        <li><a href="#link1">Link One</a></li>
+                        <li><a href="#link2">Link Two</a></li>
+                        <li><a href="#link3">Link Three</a></li>
+                        <li><a href="#link4">Link Four</a></li>
+                    </ul>
+                </div>
+
+                <!-- 3-ustun: Contact -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact</h4>
+                    <ul class="footer-contact-list">
+                        <li>Jl. Lorem Ipsum, City, Location</li>
+                        <li><a href="tel:+1234567890">+ 123 456 7890</a></li>
+                        <li><a href="mailto:Support@Cretacy.Com">Support@Cretacy.Com</a></li>
+                    </ul>
+                </div>
+
+                <!-- 4-ustun: Subscribe Now -->
+                <div class="footer-subscribe-col">
+                    <form class="subscribe-form" action="#" method="post">
+                        <input type="email" class="subscribe-input" placeholder="Subscribe Now" required aria-label="Email manzilingiz">
+                        <button type="submit" class="subscribe-btn" aria-label="Obuna bo'lish">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                                <polyline points="10 17 15 12 10 7"/>
+                                <line x1="15" y1="12" x2="3" y2="12"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- PASTKI QISM: IJTIMOIY TARMOQLAR VA COPYRIGHT -->
+            <div class="footer-bottom">
+                <div class="footer-socials">
+                    <!-- Facebook -->
+                    <a href="#facebook" class="social-link" aria-label="Facebook">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+                        </svg>
+                    </a>
+                    <!-- Twitter -->
+                    <a href="#twitter" class="social-link" aria-label="Twitter">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M22.162 5.656a8.384 8.384 0 0 1-2.402.658A4.196 4.196 0 0 0 21.6 4c-.82.488-1.719.83-2.656 1.015a4.182 4.182 0 0 0-7.126 3.814 11.874 11.874 0 0 1-8.62-4.37 4.168 4.168 0 0 0-.566 2.103c0 1.45.738 2.731 1.86 3.481a4.168 4.168 0 0 1-1.894-.523v.052a4.185 4.185 0 0 0 3.355 4.101 4.21 4.21 0 0 1-1.89.072A4.185 4.185 0 0 0 7.97 16.65a8.394 8.394 0 0 1-6.191 1.732 11.83 11.83 0 0 0 6.41 1.88c7.693 0 11.9-6.373 11.9-11.9 0-.18-.005-.362-.013-.54a8.496 8.496 0 0 0 2.087-2.165z"/>
+                        </svg>
+                    </a>
+                    <!-- LinkedIn -->
+                    <a href="#linkedin" class="social-link" aria-label="LinkedIn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/>
+                        </svg>
+                    </a>
+                    <!-- Dribbble -->
+                    <a href="#dribbble" class="social-link" aria-label="Dribbble">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/>
+                        </svg>
+                    </a>
+                    <!-- Instagram -->
+                    <a href="#instagram" class="social-link" aria-label="Instagram">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <p class="footer-copyright">
+                    Copyright &copy; 2025 Sanstive | Powered By Sanstive
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+
+
+</body>
+</html>

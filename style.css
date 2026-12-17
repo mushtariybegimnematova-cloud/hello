@@ -1,0 +1,1785 @@
+/* =========================================
+   1. O'ZGARUVCHILAR VA ASOSIY SOZLAMALAR
+   ========================================= */
+:root {
+    --bg-mint: #F0F9F9;
+    --primary-teal: #114B4C;
+    --primary-teal-hover: #0B3536;
+    --text-dark: #1E2525;
+    --text-muted: #647070;
+    --white: #FFFFFF;
+    --placeholder-bg: #D6D5D4;
+    --border-color: #CBD5D5;
+    --shadow-card: 0 15px 35px rgba(17, 75, 76, 0.08);
+    --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--white);
+    color: var(--text-dark);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* Katta monitorlarda yon tomonda bo'shliq qolmasligi uchun to'liq kenglikdagi fon */
+.hero-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-mint);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ichki kontent katta ekranlarga moslashishi uchun */
+.container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+/* Katta 2K/4K monitorlar uchun maxsus kengayish */
+@media (min-width: 1600px) {
+    .container {
+        max-width: 1720px;
+        padding: 0 4%;
+    }
+    html {
+        font-size: 18px;
+    }
+}
+
+/* =========================================
+   2. NAVBAR VA HAMBURGER MENYU
+   ========================================= */
+.navbar {
+    width: 100%;
+    padding: 24px 0;
+    position: relative;
+    z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-dark);
+    gap: 10px;
+    transition: var(--transition);
+}
+
+.logo:hover {
+    opacity: 0.85;
+}
+
+.logo-m {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.logo-divider {
+    width: 1.5px;
+    height: 22px;
+    background-color: var(--text-dark);
+}
+
+.logo-text {
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 32px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+    padding: 5px 0;
+    transition: var(--transition);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-teal);
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: var(--primary-teal);
+}
+
+/* Tugmalar */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--primary-teal);
+    color: var(--white);
+    border: 1.5px solid var(--primary-teal);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-teal-hover);
+    border-color: var(--primary-teal-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(17, 75, 76, 0.2);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-dark);
+    border: 1.5px solid var(--border-color);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary-teal);
+    background-color: var(--white);
+    color: var(--primary-teal);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Hamburger tugmasi (Desktopda yashirin) */
+.menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 102;
+}
+
+.hamburger span {
+    width: 28px;
+    height: 2.5px;
+    background-color: var(--primary-teal);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+/* =========================================
+   3. HERO SECTION (ASOSIY QISM)
+   ========================================= */
+.hero-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 20px 0 60px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Chap ustun */
+.hero-left {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 4.8vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--text-dark);
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+}
+
+.title-inline-group {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    vertical-align: middle;
+}
+
+/* Matn ichidagi Avatar Pill */
+.avatar-pill {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--primary-teal);
+    padding: 6px 8px;
+    border-radius: 50px;
+    box-shadow: 0 8px 20px rgba(17, 75, 76, 0.15);
+}
+
+.pill-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--placeholder-bg);
+    border: 2px solid var(--primary-teal);
+    margin-left: -10px;
+    transition: var(--transition);
+}
+
+.pill-avatar:first-child {
+    margin-left: 0;
+}
+
+.avatar-pill:hover .pill-avatar {
+    margin-left: -4px;
+}
+
+/* SVG interaktiv tugma (Pill ichidagi) */
+.pill-arrow-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--white);
+    color: var(--primary-teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: -6px;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.pill-arrow-btn svg {
+    transition: transform 0.35s ease;
+}
+
+.pill-arrow-btn:hover {
+    background-color: var(--bg-mint);
+    transform: scale(1.08);
+}
+
+.pill-arrow-btn:hover svg {
+    transform: rotate(45deg) scale(1.15);
+}
+
+.hero-description {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 36px;
+    line-height: 1.65;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 64px;
+}
+
+/* Statistika */
+.hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+}
+
+.stat-number {
+    font-size: clamp(1.8rem, 2.5vw, 2.3rem);
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* =========================================
+   4. O'NG TOMON: RASM VA SUZUVCHI KARDLAR
+   ========================================= */
+.hero-right {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    animation: fadeInRight 0.9s ease forwards;
+}
+
+.hero-main-image-box {
+    width: 100%;
+    max-width: 580px;
+    height: 640px;
+    background-color: var(--placeholder-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.hero-main-image-box:hover .hero-main-img {
+    transform: scale(1.03);
+}
+
+/* Umumiy Kard stillari */
+.floating-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    position: absolute;
+    transition: var(--transition);
+    z-index: 10;
+}
+
+.floating-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 45px rgba(17, 75, 76, 0.14);
+}
+
+/* Kard 1: Specialist Doctor */
+.doctor-card {
+    right: 24px;
+    top: 52%;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 260px;
+}
+
+.doc-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--placeholder-bg);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.doc-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.doc-info h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.doc-info p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* SVG interaktiv tugma (Doctor Card ichidagi) */
+.circle-arrow-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--primary-teal);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    text-decoration: none;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.circle-arrow-btn svg {
+    transition: transform 0.35s ease;
+}
+
+.circle-arrow-btn:hover {
+    background-color: var(--primary-teal-hover);
+    transform: scale(1.08);
+}
+
+.circle-arrow-btn:hover svg {
+    transform: rotate(45deg) scale(1.15);
+}
+
+/* Kard 2: Top Fails of Drugs */
+.drugs-card {
+    left: -110px;
+    bottom: 24px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 410px;
+    max-width: 100%;
+}
+
+.drugs-content h4 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.drugs-content p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+}
+
+.drugs-tags {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.drugs-tags span {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.drugs-tags span:hover {
+    color: var(--primary-teal);
+}
+
+.drugs-thumb {
+    width: 96px;
+    height: 96px;
+    border-radius: 8px;
+    background-color: var(--placeholder-bg);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.drugs-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.drugs-card:hover .drugs-thumb img {
+    transform: scale(1.08);
+}
+
+/* =========================================
+   7. 2-QISM: STATISTIKA KARDLARI (METRICS)
+   ========================================= */
+.metrics-section {
+    width: 100%;
+    background-color: var(--bg-mint); /* 1-qismdagi yengil moviy-yashil fon davomi */
+    padding: 40px 0 90px;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.metric-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 44px 36px;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(17, 75, 76, 0.04);
+    box-shadow: 0 10px 30px rgba(17, 75, 76, 0.03);
+    transition: var(--transition);
+    cursor: default;
+}
+
+/* Kursor borganda pastki qismdan chiquvchi animatsion chiziq */
+.metric-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--primary-teal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Kard Hover effekti */
+.metric-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 22px 45px rgba(17, 75, 76, 0.1);
+    border-color: rgba(17, 75, 76, 0.15);
+}
+
+.metric-card:hover::after {
+    transform: scaleX(1);
+}
+
+.metric-percent {
+    font-size: clamp(2.8rem, 3.8vw, 3.8rem);
+    font-weight: 400;
+    color: var(--text-dark);
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    transition: var(--transition);
+}
+
+.metric-card:hover .metric-percent {
+    color: var(--primary-teal);
+    transform: translateX(6px);
+}
+
+.metric-bottom {
+    transition: var(--transition);
+}
+
+.metric-card:hover .metric-bottom {
+    transform: translateY(-4px);
+}
+
+.metric-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+    transition: color 0.3s ease;
+}
+
+.metric-card:hover .metric-title {
+    color: var(--primary-teal);
+}
+
+.metric-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+/* Katta monitorlar uchun (1600px+) */
+@media (min-width: 1600px) {
+    .metrics-grid {
+        gap: 36px;
+    }
+    .metric-card {
+        min-height: 410px;
+        padding: 52px 44px;
+    }
+}
+
+/* Planshetlar uchun (1024px gacha) */
+@media (max-width: 1024px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+    
+    /* 3-kard planshetda to'liq kenglikda chiroyli turishi uchun */
+    .metric-card:last-child {
+        grid-column: span 2;
+        min-height: 280px;
+    }
+}
+
+/* Telefonlar uchun (768px gacha - kardlar ketma-ketlikda joylashadi) */
+@media (max-width: 768px) {
+    .metrics-section {
+        padding: 20px 0 60px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .metric-card:last-child {
+        grid-column: span 1;
+    }
+
+    .metric-card {
+        min-height: 260px;
+        padding: 32px 26px;
+    }
+
+    .metric-percent {
+        font-size: 2.6rem;
+    }
+}
+/* =========================================
+   8. 3-QISM: ABOUT SECTION (MORE THAN A CLINIC)
+   ========================================= */
+.about-section {
+    width: 100%;
+    background-color: var(--bg-mint);
+    padding: 40px 0 110px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 64px;
+    align-items: stretch;
+}
+
+/* Chap ustun: Katta rasm */
+.about-left {
+    display: flex;
+}
+
+.about-main-img-box {
+    width: 100%;
+    min-height: 540px;
+    background-color: var(--placeholder-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    transition: var(--transition);
+}
+
+.about-main-img-box:hover {
+    box-shadow: 0 20px 40px rgba(17, 75, 76, 0.1);
+}
+
+/* O'ng ustun: Rasmlar va matn */
+.about-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+}
+
+.about-top-images {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 28px;
+}
+
+.about-small-img-box {
+    width: 160px;
+    height: 110px;
+    background-color: var(--placeholder-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.about-medium-img-box {
+    width: 260px;
+    height: 185px;
+    background-color: var(--placeholder-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.about-small-img-box:hover,
+.about-medium-img-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(17, 75, 76, 0.12);
+}
+
+.about-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.about-main-img-box:hover .about-img,
+.about-small-img-box:hover .about-img,
+.about-medium-img-box:hover .about-img {
+    transform: scale(1.06);
+}
+
+/* Matnlar bloki */
+.about-content {
+    max-width: 580px;
+}
+
+.about-title {
+    font-size: clamp(2rem, 3.6vw, 3.35rem);
+    font-weight: 400;
+    line-height: 1.18;
+    color: var(--text-dark);
+    letter-spacing: -1.2px;
+    margin-bottom: 24px;
+    transition: color 0.3s ease;
+}
+
+.about-desc {
+    font-size: 0.96rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+/* Katta monitorlar uchun (1600px+) */
+@media (min-width: 1600px) {
+    .about-grid {
+        gap: 80px;
+    }
+    .about-main-img-box {
+        min-height: 620px;
+    }
+    .about-small-img-box {
+        width: 190px;
+        height: 130px;
+    }
+    .about-medium-img-box {
+        width: 310px;
+        height: 220px;
+    }
+}
+
+/* Planshetlar uchun (1024px gacha) */
+@media (max-width: 1024px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-main-img-box {
+        min-height: 420px;
+    }
+
+    .about-top-images {
+        justify-content: flex-start;
+    }
+
+    .about-content {
+        max-width: 100%;
+    }
+}
+
+/* Telefonlar uchun (768px gacha) */
+@media (max-width: 768px) {
+    .about-section {
+        padding: 20px 0 70px;
+    }
+
+    .about-main-img-box {
+        min-height: 300px;
+    }
+
+    .about-top-images {
+        width: 100%;
+        gap: 16px;
+    }
+
+    .about-small-img-box {
+        width: 38%;
+        height: 100px;
+    }
+
+    .about-medium-img-box {
+        width: calc(62% - 16px);
+        height: 150px;
+    }
+
+    .about-title {
+        font-size: 2rem;
+        letter-spacing: -0.6px;
+    }
+}
+/* =========================================
+   9. 4-QISM: QUALITY HEALTHCARE SECTION
+   ========================================= */
+.quality-section {
+    width: 100%;
+    background-color: var(--bg-mint);
+    padding: 40px 0 110px;
+}
+
+/* Yuqori qator */
+.quality-top-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 64px;
+}
+
+.quality-main-title {
+    font-size: clamp(2.1rem, 3.8vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.16;
+    color: var(--text-dark);
+    letter-spacing: -1.2px;
+}
+
+.quality-stats-group {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+}
+
+.q-stat-item {
+    transition: var(--transition);
+}
+
+.q-stat-item:hover {
+    transform: translateY(-4px);
+}
+
+.q-stat-num {
+    font-size: clamp(1.8rem, 2.5vw, 2.3rem);
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+.q-stat-item:hover .q-stat-num {
+    color: var(--primary-teal);
+}
+
+.q-stat-text {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+/* O'rta 3 ustunli qism */
+.quality-middle-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.25fr 0.9fr;
+    gap: 36px;
+    align-items: stretch;
+    margin-bottom: 84px;
+}
+
+/* Rasm konteynerlari uchun umumiy animatsiya */
+.q-small-box,
+.q-center-box,
+.q-right-bottom-box,
+.q-card-thumb {
+    background-color: var(--placeholder-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    transition: var(--transition);
+}
+
+.q-small-box:hover,
+.q-center-box:hover,
+.q-right-bottom-box:hover {
+    box-shadow: 0 18px 36px rgba(17, 75, 76, 0.1);
+}
+
+.q-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.q-small-box:hover .q-img,
+.q-center-box:hover .q-img,
+.q-right-bottom-box:hover .q-img,
+.q-horizontal-card:hover .q-card-thumb .q-img {
+    transform: scale(1.06);
+}
+
+/* 1-ustun (Chap) */
+.q-col-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.q-small-box {
+    width: 155px;
+    height: 155px;
+}
+
+.q-sub-heading {
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+}
+
+/* 2-ustun (Markaz) */
+.q-col-center {
+    display: flex;
+}
+
+.q-center-box {
+    width: 100%;
+    min-height: 450px;
+}
+
+/* 3-ustun (O'ng) */
+.q-col-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.q-right-top .avatar-pill {
+    margin-bottom: 24px;
+}
+
+.q-right-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+.q-right-bottom-box {
+    width: 165px;
+    height: 155px;
+    align-self: flex-end;
+}
+
+/* Pastki qator: Sarlavha va Gorizontal Kard */
+.quality-bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.quality-bottom-title {
+    font-size: clamp(2rem, 3.6vw, 3.3rem);
+    font-weight: 400;
+    line-height: 1.16;
+    color: var(--text-dark);
+    letter-spacing: -1.2px;
+}
+
+.q-horizontal-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 18px 28px 18px 18px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    width: 480px;
+    max-width: 100%;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
+}
+
+.q-horizontal-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 45px rgba(17, 75, 76, 0.14);
+}
+
+.q-card-thumb {
+    width: 125px;
+    height: 115px;
+    flex-shrink: 0;
+}
+
+.q-card-info h4 {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.q-card-info p {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+/* Katta monitorlar uchun (1600px+) */
+@media (min-width: 1600px) {
+    .q-center-box {
+        min-height: 520px;
+    }
+    .q-small-box, .q-right-bottom-box {
+        width: 180px;
+        height: 180px;
+    }
+    .q-horizontal-card {
+        width: 540px;
+    }
+}
+
+/* Planshetlar uchun (1024px gacha) */
+@media (max-width: 1024px) {
+    .quality-top-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 28px;
+    }
+
+    .quality-middle-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .q-col-left {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .q-center-box {
+        min-height: 380px;
+    }
+
+    .q-col-right {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .q-right-bottom-box {
+        align-self: auto;
+    }
+
+    .quality-bottom-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .q-horizontal-card {
+        width: 100%;
+    }
+}
+
+/* Telefonlar uchun (768px gacha - kard va elementlar ketma-ket joylashadi) */
+@media (max-width: 768px) {
+    .quality-section {
+        padding: 20px 0 70px;
+    }
+
+    .quality-stats-group {
+        gap: 24px;
+        flex-wrap: wrap;
+    }
+
+    .q-col-left,
+    .q-col-right {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .q-small-box,
+    .q-right-bottom-box {
+        width: 100%;
+        height: 200px;
+    }
+
+    .q-left-bottom .btn {
+        width: 100%;
+    }
+
+    .q-center-box {
+        min-height: 300px;
+    }
+
+    .q-horizontal-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .q-card-thumb {
+        width: 100%;
+        height: 160px;
+    }
+}
+/* =========================================
+   10. 5-QISM: SERVICES GRID SECTION
+   ========================================= */
+.services-section {
+    width: 100%;
+    background-color: var(--bg-mint);
+    padding: 30px 0 110px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.service-card {
+    background-color: var(--white);
+    border-radius: 14px;
+    padding: 36px 36px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    box-shadow: 0 10px 30px rgba(17, 75, 76, 0.04);
+    border: 1px solid rgba(17, 75, 76, 0.04);
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 45px rgba(17, 75, 76, 0.11);
+    border-color: rgba(17, 75, 76, 0.14);
+}
+
+.service-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+/* SVG Ikonka qutisi */
+.service-icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    background-color: var(--primary-teal);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.service-icon-box svg {
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Kard yoki ikonka ustiga kursor borganda SVG jonlanishi */
+.service-card:hover .service-icon-box {
+    background-color: var(--primary-teal-hover);
+    transform: scale(1.06);
+    box-shadow: 0 8px 20px rgba(17, 75, 76, 0.22);
+}
+
+.service-card:hover .service-icon-box svg {
+    transform: scale(1.15) rotate(-8deg);
+}
+
+.service-text {
+    flex: 1;
+}
+
+.service-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+}
+
+.service-card:hover .service-title {
+    color: var(--primary-teal);
+}
+
+.service-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    max-width: 380px;
+}
+
+/* Pastki rasm konteyneri */
+.service-img-box {
+    width: 100%;
+    height: 185px;
+    background-color: var(--placeholder-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.service-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.service-card:hover .service-img {
+    transform: scale(1.05);
+}
+
+/* Katta monitorlar uchun (1600px+) */
+@media (min-width: 1600px) {
+    .services-grid {
+        gap: 36px;
+    }
+    .service-card {
+        padding: 44px 44px 28px;
+    }
+    .service-img-box {
+        height: 220px;
+    }
+}
+
+/* Planshetlar uchun (1024px gacha) */
+@media (max-width: 1024px) {
+    .service-header {
+        gap: 20px;
+    }
+    .service-card {
+        padding: 28px 28px 20px;
+    }
+}
+
+/* Telefonlar uchun (768px gacha - kardlar ketma-ket joylashadi) */
+@media (max-width: 768px) {
+    .services-section {
+        padding: 20px 0 70px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .service-header {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .service-img-box {
+        height: 165px;
+    }
+}
+/* =========================================
+   11. 6-QISM: CTA BANNER VA TESTIMONIAL
+   ========================================= */
+.cta-testimonial-section {
+    width: 100%;
+    background-color: var(--bg-mint);
+    padding: 20px 0 110px;
+    overflow: hidden;
+}
+
+/* CTA Banner */
+.cta-banner {
+    width: 100%;
+    background-color: var(--primary-teal);
+    border-radius: 16px;
+    padding: 84px 32px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 100px;
+    box-shadow: 0 20px 45px rgba(17, 75, 76, 0.16);
+}
+
+.cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+}
+
+.cta-title {
+    font-size: clamp(2rem, 3.8vw, 3.4rem);
+    font-weight: 400;
+    line-height: 1.18;
+    color: var(--white);
+    letter-spacing: -1px;
+    margin-bottom: 32px;
+}
+
+.btn-white {
+    background-color: var(--white);
+    color: var(--text-dark);
+    border: 1.5px solid var(--white);
+    padding: 14px 36px;
+}
+
+.btn-white:hover {
+    background-color: var(--bg-mint);
+    color: var(--primary-teal);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Banner burchaklaridagi geometrik chiziqlar */
+.cta-deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.cta-deco-left {
+    left: -15px;
+    bottom: -15px;
+    width: 180px;
+    height: 180px;
+}
+
+.cta-deco-right {
+    right: -15px;
+    top: -15px;
+    width: 180px;
+    height: 180px;
+}
+
+.deco-rect {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    transition: transform 0.6s ease;
+}
+
+.cta-deco-left .r1 { width: 110px; height: 110px; bottom: 55px; left: 10px; }
+.cta-deco-left .r2 { width: 110px; height: 110px; bottom: 10px; left: 45px; }
+.cta-deco-left .r3 { width: 90px; height: 90px; bottom: -10px; left: -10px; }
+
+.cta-deco-right .r1 { width: 110px; height: 110px; top: 55px; right: 10px; }
+.cta-deco-right .r2 { width: 110px; height: 110px; top: 10px; right: 45px; }
+.cta-deco-right .r3 { width: 90px; height: 90px; top: -10px; right: -10px; }
+
+.cta-banner:hover .cta-deco-left {
+    transform: translate(6px, -6px);
+}
+
+.cta-banner:hover .cta-deco-right {
+    transform: translate(-6px, 6px);
+}
+
+/* Testimonial Sarlavha qismi */
+.testimonial-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 64px;
+}
+
+.testimonial-title {
+    font-size: clamp(2rem, 3.6vw, 3.3rem);
+    font-weight: 400;
+    line-height: 1.18;
+    color: var(--text-dark);
+    letter-spacing: -1.2px;
+}
+
+/* Testimonial Kardlar Grid */
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.testimonial-card {
+    background-color: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(17, 75, 76, 0.06);
+    border-radius: 14px;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    transition: var(--transition);
+}
+
+.testimonial-card:hover {
+    background-color: var(--white);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 42px rgba(17, 75, 76, 0.09);
+    border-color: rgba(17, 75, 76, 0.15);
+}
+
+/* Yulduzchalar */
+.t-stars {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-dark);
+    transition: color 0.3s ease;
+}
+
+.testimonial-card:hover .t-stars {
+    color: var(--primary-teal);
+}
+
+.t-stars svg {
+    transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover .t-stars svg:hover {
+    transform: scale(1.25);
+}
+
+.t-text {
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.t-footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.t-author h4 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+.testimonial-card:hover .t-author h4 {
+    color: var(--primary-teal);
+}
+
+.t-author p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Qo'shtirnoq SVG ikonkasi */
+.t-quote-icon {
+    color: #DCE7E7;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.testimonial-card:hover .t-quote-icon {
+    color: var(--primary-teal);
+    transform: scale(1.1) rotate(-6deg);
+}
+
+/* Katta monitorlar uchun (1600px+) */
+@media (min-width: 1600px) {
+    .cta-banner {
+        padding: 105px 40px;
+    }
+    .testimonial-grid {
+        gap: 40px;
+    }
+    .testimonial-card {
+        padding: 44px 38px;
+    }
+}
+
+/* Planshetlar uchun (1024px gacha) */
+@media (max-width: 1024px) {
+    .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .testimonial-card:last-child {
+        grid-column: span 2;
+    }
+}
+
+/* Telefonlar uchun (768px gacha - kardlar ketma-ket joylashadi) */
+@media (max-width: 768px) {
+    .cta-testimonial-section {
+        padding: 20px 0 70px;
+    }
+
+    .cta-banner {
+        padding: 60px 20px;
+        margin-bottom: 64px;
+    }
+
+    .cta-deco {
+        transform: scale(0.7);
+    }
+
+    .testimonial-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        margin-bottom: 40px;
+    }
+
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .testimonial-card:last-child {
+        grid-column: span 1;
+    }
+
+    .testimonial-card {
+        padding: 28px 24px;
+    }
+}
+/* =========================================
+   12. 7-QISM: FOOTER SECTION
+   ========================================= */
+.footer-section {
+    width: 100%;
+    background-color: var(--primary-teal);
+    color: var(--white);
+    padding: 80px 0 48px;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr 1.6fr;
+    gap: 40px;
+    align-items: start;
+    margin-bottom: 84px;
+}
+
+.footer-heading {
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 28px;
+}
+
+.footer-links,
+.footer-contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-links a,
+.footer-contact-list li,
+.footer-contact-list a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.92rem;
+    font-weight: 400;
+    display: inline-block;
+    transition: var(--transition);
+}
+
+.footer-links a:hover,
+.footer-contact-list a:hover {
+    color: var(--white);
+    transform: translateX(6px);
+}
+
+/* Obuna formasi (Subscribe Now) */
+.footer-subscribe-col {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.subscribe-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 340px;
+}
+
+.subscribe-input {
+    flex: 1;
+    height: 50px;
+    background-color: var(--white);
+    border: 1.5px solid transparent;
+    border-radius: 6px;
+    padding: 0 18px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    outline: none;
+    transition: var(--transition);
+}
+
+.subscribe-input::placeholder {
+    color: var(--text-muted);
+}
+
+.subscribe-input:focus {
+    border-color: var(--bg-mint);
+    box-shadow: 0 0 0 4px rgba(240, 249, 249, 0.18);
+}
+
+.subscribe-btn {
+    width: 50px;
+    height: 50px;
+    background-color: var(--white);
+    color: var(--primary-teal);
+    border: none;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.subscribe-btn svg {
+    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.subscribe-btn:hover {
+    background-color: var(--bg-mint);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+}
+
+.subscribe-btn:hover svg {
+    transform: translateX(3px) scale(1.1);
+}
+
+/* Footer pastki qismi */
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-top: 24px;
+}
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.social-link {
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.06);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.social-link svg {
+    transition: transform 0.35s ease;
+}
+
+.social-link:hover {
+    background-color: var(--white);
+    color: var(--primary-teal);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.social-link:hover svg {
+    transform: scale(1.12);
+}
+
+.footer-copyright {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Katta monitorlar uchun (1600px+) */
+@media (min-width: 1600px) {
+    .footer-section {
+        padding: 100px 0 60px;
+    }
+    .subscribe-form {
+        max-width: 400px;
+    }
+}
+
+/* Planshetlar uchun (1024px gacha) */
+@media (max-width: 1024px) {
+    .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 32px;
+        margin-bottom: 60px;
+    }
+
+    .footer-subscribe-col {
+        justify-content: flex-start;
+    }
+
+    .subscribe-form {
+        max-width: 100%;
+    }
+}
+
+/* Telefonlar uchun (768px gacha) */
+@media (max-width: 768px) {
+    .footer-section {
+        padding: 60px 0 40px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        margin-bottom: 48px;
+    }
+
+    .footer-heading {
+        margin-bottom: 18px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
